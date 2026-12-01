@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Nishorama December plan</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap');
+:root{
+  --ink-1:#101213;--ink-2:#565B5C;--ink-3:#8A8F90;
+  --bg:#F4F5F5;--surface:#FFFFFF;--sunken:#ECEEEE;--ink-block:#101213;
+  --border:#DCDEDE;--green:#1B4D3E;--green-400:#5C9083;
+  --tint:rgba(27,77,62,.06);
+  --sans:'Instrument Sans','Helvetica Neue',Arial,sans-serif;
+  --mono:'Spline Sans Mono','IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink-1);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.label{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+.top{border-bottom:1px solid var(--border);background:var(--surface)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.mark{display:inline-flex;align-items:center;gap:10px}
+.mark i{width:12px;height:12px;background:var(--green);display:block}
+.mark b{font-weight:700;font-size:17px;letter-spacing:-.04em}
+.hero{padding:44px 0 26px}
+.hero h1{font-size:44px;font-weight:600;letter-spacing:-.045em;line-height:1.05;margin-top:12px}
+.hero p{color:var(--ink-2);margin-top:12px;font-size:16px;max-width:700px}
+.hero a{color:var(--green);font-weight:500;text-decoration:none;border-bottom:1px solid currentColor}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);background:var(--surface)}
+.strip>div{padding:20px 22px}
+.strip>div+div{border-left:1px solid var(--border)}
+.strip .v{font-size:32px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.strip .v.g{color:var(--green)}
+.strip .label{display:block;margin-top:8px;line-height:1.5}
+.sec{margin:44px 0 14px}
+.sec h2{font-size:26px;font-weight:600;letter-spacing:-.03em;margin-top:8px}
+.sec p{color:var(--ink-2);margin-top:6px;max-width:760px}
+.why{border:1px solid var(--border);background:var(--surface)}
+.why>div{display:grid;grid-template-columns:54px 1fr;border-top:1px solid var(--border)}
+.why>div:first-child{border-top:0}
+.why .n{font-family:var(--mono);font-size:12px;color:var(--ink-3);padding:16px 0 0 20px}
+.why p{padding:14px 20px 14px 0;font-size:15.5px}
+.why p b{font-weight:600}
+.tbl{border:1px solid var(--border);background:var(--surface)}
+.tbl .r{display:grid;grid-template-columns:170px 1.15fr 1.15fr 150px;border-top:1px solid var(--border)}
+.tbl .r:first-child{border-top:0}
+.tbl .r>div{padding:13px 18px;font-size:14.5px}
+.tbl .r>div+div{border-left:1px solid var(--border)}
+.tbl .hd{background:var(--sunken)}
+.tbl .hd>div{padding:9px 18px;font-size:10px}
+.tbl .d{font-weight:600;letter-spacing:-.01em}
+.tbl .t{display:block;margin-top:5px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:400}
+.tbl .hl{background:var(--tint)}
+.tbl .hl .t{color:var(--green)}
+.tbl .q{font-weight:500}
+.tbl .src{display:block;color:var(--ink-3);font-size:13px;margin-top:4px}
+.tbl .s{font-family:var(--mono);font-size:12px;color:var(--ink-2);line-height:1.7}
+.ask{background:var(--ink-block);color:#F4F5F5;padding:40px 0 44px;margin-top:52px}
+.ask .label{color:var(--green-400)}
+.ask h2{font-size:26px;font-weight:600;letter-spacing:-.03em;margin:10px 0 18px}
+.ask .a{display:grid;grid-template-columns:28px 1fr 200px;gap:14px;padding:14px 0;border-top:1px solid #2A2D2E;font-size:15px}
+.ask .a:last-child{border-bottom:1px solid #2A2D2E}
+.ask .a>div:first-child{font-family:var(--mono);font-size:12px;color:#8A8F90;padding-top:2px}
+.ask .a>div:last-child{font-family:var(--mono);font-size:12.5px;color:#C9CCCC;text-align:right;padding-top:2px}
+.ask .a span{display:block;color:#A9ADAD;font-size:14px;margin-top:2px}
+footer{padding:20px 0 36px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+@media (max-width:820px){
+  .hero{padding:34px 0 22px}
+  .hero h1{font-size:31px}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip>div:nth-child(3){border-left:0}
+  .strip>div:nth-child(n+3){border-top:1px solid var(--border)}
+  .strip .v{font-size:26px}
+  .sec h2{font-size:22px}
+  .why>div{grid-template-columns:40px 1fr}
+  .why .n{padding-left:16px}
+  .tbl .hd{display:none}
+  .tbl .r{grid-template-columns:1fr}
+  .tbl .r>div{padding:5px 16px}
+  .tbl .r>div:first-child{padding-top:15px}
+  .tbl .r>div:last-child{padding-bottom:15px}
+  .tbl .r>div+div{border-left:0}
+  .tbl .t{display:inline;margin:0 0 0 8px}
+  .ask .a{grid-template-columns:24px 1fr;gap:4px 10px}
+  .ask .a>div:last-child{grid-column:2;text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span class="mark"><i></i><b>Grovae</b></span><span class="label">Nishorama · December 2026</span></div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="label">CRM plan · Global and India · for your approval</span>
+    <h1>Two flash sales. One launch.<br>No week-long sale.</h1>
+    <p>A two-minute read. The approach first, then the day-by-day for each store. We need <a href="#asks">five quick answers from you</a>, the first by Fri 4 Dec.</p>
+  </div>
+
+  <div class="strip">
+    <div><div class="v g">2</div><span class="label">Flash sales<br>48 hours each</span></div>
+    <div><div class="v">1</div><span class="label">Launch<br>around Tue 22 Dec</span></div>
+    <div><div class="v">12</div><span class="label">Emails per store<br>about 3 a week</span></div>
+    <div><div class="v">0</div><span class="label">Week-long<br>sitewide sales</span></div>
+  </div>
+
+  <div class="sec"><span class="label">The approach</span><h2>Four ideas behind the month</h2></div>
+  <div class="why">
+    <div><span class="n">01</span><p><b>Short sales, not long ones.</b> November was almost all sale. Two 48-hour flash sales keep the list buying without teaching it to wait for a discount.</p></div>
+    <div><span class="n">02</span><p><b>Everything in between is full price.</b> Gifting, wedding and party season, then the launch.</p></div>
+    <div><span class="n">03</span><p><b>Every send borrows from your Instagram.</b> NishoDrama, the decode game, the year recap. Email and WhatsApp should sound like the feed.</p></div>
+    <div><span class="n">04</span><p><b>Each store plays to its strength.</b> Global runs on email and text. India runs on WhatsApp first, with email only to people who open.</p></div>
+  </div>
+
+  <div class="sec"><span class="label">Global · row.nishorama.com</span><h2>Global, day by day</h2><p>12 emails and 5 texts. Emails go at 9 AM New York.</p></div>
+  <div class="tbl">
+    <div class="r hd"><div class="label">When</div><div class="label">What we send</div><div class="label">The hook, from your Instagram</div><div class="label">Sends</div></div>
+    <div class="r"><div class="d">Thu 3 Dec<span class="t">No offer</span></div><div>A note from Ria asking for honest feedback. Replies also help our emails reach the inbox.</div><div><span class="q">"Rate us. 1/10 is allowed."</span><span class="src">From your caption "1/10 was generous"</span></div><div class="s">1 email</div></div>
+    <div class="r"><div class="d">Mon 7 Dec<span class="t">Full price</span></div><div>A gift guide for the person buying for her, sorted by price.</div><div><span class="q">"Stop being basic. Desi fits, not flowers."</span><span class="src">From your Black Friday reel</span></div><div class="s">1 email</div></div>
+    <div class="r hl"><div class="d">Wed 9 to Thu 10 Dec<span class="t">Flash sale 1</span></div><div>48 hours. Ends on the last day to order for Christmas delivery.</div><div><span class="q">"Budget? Never heard of her."</span><span class="src">Your caption, word for word</span></div><div class="s">2 emails<br>2 texts</div></div>
+    <div class="r"><div class="d">Tue 15 Dec<span class="t">Full price</span></div><div>Party and New Year's outfits.</div><div><span class="q">"Dressed like the plan won't get cancelled."</span><span class="src">Your caption, word for word</span></div><div class="s">1 email</div></div>
+    <div class="r"><div class="d">Thu 17 Dec<span class="t">First-order deal</span></div><div>24 hours, only for people who have never bought. The email is a puzzle: decode the line and the answer is the code.</div><div><span class="q">"Decode this, get the code."</span><span class="src">From "10% discount for whoever decodes what Ria said"</span></div><div class="s">1 email</div></div>
+    <div class="r"><div class="d">Sun 20 Dec<span class="t">Launch teaser</span></div><div>The teaser, written as a NishoDrama episode. Ria versus Ramnek. Join the waitlist.</div><div><span class="q">"NishoDrama Ep. 5"</span><span class="src">Your NishoDrama series, episodes 1 to 4</span></div><div class="s">1 email</div></div>
+    <div class="r"><div class="d">Tue 22 Dec<span class="t">Launch · date to confirm</span></div><div>NishoCrew gets it at 9 AM, everyone else at 10 AM. Each piece is introduced like a character.</div><div><span class="q">"She's on her way."</span><span class="src">From "Reem is on her way"</span></div><div class="s">2 emails<br>1 text</div></div>
+    <div class="r hl"><div class="d">Sat 26 to Sun 27 Dec<span class="t">Flash sale 2 · Boxing Day</span></div><div>48 hours. Boxing Day matters most in Australia, the UK and Canada, about 30% of Global orders.</div><div><span class="q">"The last plot twist of 2026."</span><span class="src">From NishoDrama Ep. 4, The Plot Twist</span></div><div class="s">2 emails<br>2 texts</div></div>
+    <div class="r"><div class="d">Wed 30 Dec<span class="t">No offer</span></div><div>A thank-you and the year in Nisho: most-worn piece, most "comment for link" piece.</div><div><span class="q">"Nishorama's year recap."</span><span class="src">You post one every December</span></div><div class="s">1 email</div></div>
+  </div>
+
+  <div class="sec"><span class="label">India · nishorama.com</span><h2>India, day by day</h2><p>12 emails, 11 WhatsApps and 7 app pushes. Emails go at 10 AM IST to engaged people only. WhatsApp goes at 12 PM.</p></div>
+  <div class="tbl">
+    <div class="r hd"><div class="label">When</div><div class="label">What we send</div><div class="label">The hook, from your Instagram</div><div class="label">Sends</div></div>
+    <div class="r"><div class="d">Thu 3 Dec<span class="t">No offer</span></div><div>A note from Ria asking for honest feedback. Replies also help our emails reach the inbox.</div><div><span class="q">"Rate us. 1/10 is allowed."</span><span class="src">From your caption "1/10 was generous"</span></div><div class="s">1 email</div></div>
+    <div class="r"><div class="d">Mon 7 Dec<span class="t">Full price</span></div><div>Wedding guest outfits for the season.</div><div><span class="q">"POV: you're at that one shaadi table."</span><span class="src">From last December's Shaadi ka Ghar launch</span></div><div class="s">1 email<br>1 WhatsApp</div></div>
+    <div class="r hl"><div class="d">Wed 9 to Thu 10 Dec<span class="t">Flash sale 1</span></div><div>48 hours, for wedding and party season.</div><div><span class="q">"Budget? Never heard of her."</span><span class="src">Your caption, word for word</span></div><div class="s">2 emails<br>3 WhatsApps<br>2 pushes</div></div>
+    <div class="r"><div class="d">Tue 15 Dec<span class="t">Full price</span></div><div>Christmas and New Year's party outfits.</div><div><span class="q">"Dressed like the plan won't get cancelled."</span><span class="src">Your caption, word for word</span></div><div class="s">1 email<br>1 push</div></div>
+    <div class="r"><div class="d">Thu 17 Dec<span class="t">First-order deal</span></div><div>24 hours, only for people who have never bought. Decode the line and the answer is the code.</div><div><span class="q">"Decode this, get the code."</span><span class="src">From "10% discount for whoever decodes what Ria said"</span></div><div class="s">1 email<br>1 WhatsApp</div></div>
+    <div class="r"><div class="d">Sun 20 Dec<span class="t">Launch teaser</span></div><div>The teaser, written as a NishoDrama episode. Join the waitlist.</div><div><span class="q">"NishoDrama Ep. 5"</span><span class="src">Your NishoDrama series, episodes 1 to 4</span></div><div class="s">1 email<br>1 WhatsApp<br>1 push</div></div>
+    <div class="r"><div class="d">Tue 22 Dec<span class="t">Launch · date to confirm</span></div><div>NishoCrew first, everyone else an hour later. Each piece is introduced like a character.</div><div><span class="q">"She's on her way."</span><span class="src">From "Reem is on her way"</span></div><div class="s">2 emails<br>2 WhatsApps<br>1 push</div></div>
+    <div class="r hl"><div class="d">Sat 26 to Sun 27 Dec<span class="t">Flash sale 2 · Year-end</span></div><div>48 hours. The last sale of the year.</div><div><span class="q">"The last plot twist of 2026."</span><span class="src">From NishoDrama Ep. 4, The Plot Twist</span></div><div class="s">2 emails<br>3 WhatsApps<br>2 pushes</div></div>
+    <div class="r"><div class="d">Wed 30 Dec<span class="t">No offer</span></div><div>A thank-you and the year in Nisho: most-worn piece, most "comment for link" piece.</div><div><span class="q">"Nishorama's year recap."</span><span class="src">You post one every December</span></div><div class="s">1 email</div></div>
+  </div>
+</div>
+
+<div class="ask" id="asks"><div class="wrap">
+  <span class="label">What we need from you</span>
+  <h2>Five answers and we can build</h2>
+  <div class="a"><div>01</div><div>The flash sale offer for each store.<span>Our suggestion: one flat sitewide offer, no spend tiers. India WhatsApp templates need Meta approval before Wed 9 Dec.</span></div><div>By Fri 4 Dec</div></div>
+  <div class="a"><div>02</div><div>Global: the last day to order for Christmas delivery.<span>We have assumed Thu 10 Dec, from 6 to 10 business days.</span></div><div>By Fri 4 Dec</div></div>
+  <div class="a"><div>03</div><div>The launch date, and what is launching.</div><div>By Mon 14 Dec</div></div>
+  <div class="a"><div>04</div><div>India: do orders placed on launch day arrive before New Year's Eve?<span>If yes, we say so in the launch messages.</span></div><div>By Mon 14 Dec</div></div>
+  <div class="a"><div>05</div><div>One photo or short clip of you and Ria for the NishoDrama teaser.</div><div>By Wed 16 Dec</div></div>
+</div></div>
+
+<div class="wrap"><footer>Grovae · Nishorama · December 2026 plan · prepared Tue 1 Dec</footer></div>
+</body>
+</html>

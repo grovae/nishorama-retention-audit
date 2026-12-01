@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nishorama · November 2026 CRM report</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Spline+Sans+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+:root{--ink-1:#101213;--ink-2:#565B5C;--ink-3:#8A8F90;--bg-page:#F4F5F5;--surface:#FFFFFF;--surface-sunken:#ECEEEE;--surface-ink:#101213;--border-1:#DCDEDE;--border-2:#C6C9C9;--green-800:#143C30;--green-700:#1B4D3E;--green-600:#2F6A57;--green-400:#5C9083;--green-200:#A8C4BC;--green-100:#D5E2DE;--green-50:#EAF1EE;--success:#1B4D3E;--success-bg:#EAF1EE;--warn:#8F6A1E;--warn-bg:#F4EBD7;--danger:#A03A30;--danger-bg:#F6E4E1;--tint-green:rgba(27,77,62,.06);--tint-border-green:rgba(27,77,62,.22);--tint-warn:rgba(143,106,30,.08);--tint-danger:rgba(160,58,48,.07);--accent:var(--green-700);--text-on-ink:#F4F5F5;--font-sans:'Instrument Sans','Helvetica Neue',Arial,sans-serif;--font-mono:'Spline Sans Mono','IBM Plex Mono',monospace;--text-xs:10px;--text-sm:12px;--text-base:14px;--text-md:16px;--text-lg:20px;--text-xl:28px;--text-2xl:40px;--tracking-tight:-0.03em;--tracking-tighter:-0.045em;--tracking-label:0.15em;--leading-body:1.6;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s7:32px;--s8:40px;--s9:56px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg-page);color:var(--ink-1);font-family:var(--font-sans);font-size:var(--text-base);line-height:var(--leading-body)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 var(--s5)}
+.label{font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--ink-3)}
+.label.acc{color:var(--accent)}
+.mono{font-family:var(--font-mono);font-size:var(--text-sm);color:var(--ink-2)}
+header.top{border-bottom:1px solid var(--border-1);background:var(--surface)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.mark{display:inline-flex;align-items:center;gap:10px}
+.mark i{width:12px;height:12px;background:var(--green-700);display:inline-block}
+.mark b{font-weight:700;font-size:18px;letter-spacing:-0.04em}
+.hero{padding:var(--s9) 0 var(--s8)}
+h1{font-size:var(--text-2xl);font-weight:600;letter-spacing:var(--tracking-tighter);line-height:1.05;margin:var(--s3) 0 var(--s4)}
+.hero p{font-size:var(--text-md);color:var(--ink-2);max-width:680px;margin:0}
+section{border-top:1px solid var(--border-1);padding:var(--s8) 0}
+h2{font-size:var(--text-xl);font-weight:600;letter-spacing:var(--tracking-tight);line-height:1.1;margin:var(--s2) 0 var(--s6)}
+h3{font-size:var(--text-md);font-weight:600;margin:0 0 var(--s3)}
+.strip{display:grid;border:1px solid var(--border-1);background:var(--surface)}
+.strip>div{padding:var(--s5) var(--s6);border-left:1px solid var(--border-1)}
+.strip>div:first-child{border-left:0}
+.c4{grid-template-columns:repeat(4,1fr)}.c3{grid-template-columns:repeat(3,1fr)}.c2{grid-template-columns:repeat(2,1fr)}
+.val{font-size:var(--text-xl);font-weight:600;letter-spacing:var(--tracking-tight);line-height:1;white-space:nowrap}
+.val.hero{font-size:var(--text-2xl);letter-spacing:var(--tracking-tighter);color:var(--accent)}
+.delta{font-family:var(--font-mono);font-size:var(--text-sm);color:var(--success);margin-left:10px;white-space:nowrap}
+.stack{display:grid;grid-template-columns:1fr;gap:var(--s4)}
+.delta.down{color:var(--danger)}
+.delta.flat{color:var(--ink-3)}
+.sub{margin-top:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.card{background:var(--surface);border:1px solid var(--border-1);padding:var(--s6)}
+.card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:var(--s4)}
+.card .hd b{font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--surface)}
+th{font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);background:var(--surface-sunken);text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-1);font-weight:500}
+td{padding:9px 12px;border-bottom:1px solid var(--border-1);vertical-align:top}
+td.n,th.n{text-align:right;font-family:var(--font-mono);font-size:12px;white-space:nowrap}
+tr.total td{font-weight:600;background:var(--surface-sunken)}
+.tbl{border:1px solid var(--border-1);border-bottom:0;overflow-x:auto}
+.bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;align-items:end;height:170px;padding-top:var(--s3)}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bar i{display:block;background:var(--green-700)}
+.bar i.lo{background:var(--green-200)}
+.bar s{text-decoration:none;font-family:var(--font-mono);font-size:11px;color:var(--ink-1);text-align:center;margin-bottom:4px}
+.axis{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;border-top:1px solid var(--border-2);padding-top:6px}
+.axis span{font-family:var(--font-mono);font-size:10px;color:var(--ink-3);text-align:center;letter-spacing:.04em}
+.hl{background:var(--tint-green);border:1px solid var(--tint-border-green);padding:var(--s6)}
+.hl.warn{background:var(--tint-warn);border-color:rgba(143,106,30,.3)}
+.hl.danger{background:var(--tint-danger);border-color:rgba(160,58,48,.3)}
+.hl .label{margin-bottom:8px}
+.ins{display:grid;grid-template-columns:1fr;gap:var(--s4)}
+.ins .card p{margin:0}
+.ins .card p+p{margin-top:8px}
+.ins .num{font-family:var(--font-mono);font-size:var(--text-sm);color:var(--ink-3);margin-bottom:6px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:2px;font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:.08em;text-transform:uppercase}
+.badge i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-ok{background:var(--success-bg);color:var(--success)}.b-warn{background:var(--warn-bg);color:var(--warn)}.b-bad{background:var(--danger-bg);color:var(--danger)}.b-n{background:var(--surface-sunken);color:var(--ink-2)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.share{display:flex;height:14px;border:1px solid var(--border-1);overflow:hidden;margin:var(--s3) 0 var(--s2)}
+.share i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:var(--s4);font-family:var(--font-mono);font-size:11px;color:var(--ink-2)}
+.legend span::before{content:'';display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+ul.plain{margin:0;padding-left:18px}
+ul.plain li{margin-bottom:6px}
+footer{background:var(--surface-ink);color:var(--text-on-ink);padding:var(--s7) 0;margin-top:var(--s8)}
+footer .label{color:var(--green-400)}
+footer p{margin:6px 0 0;font-size:13px;color:#B9BEBE;max-width:760px}
+@media (max-width:760px){.c4,.c3{grid-template-columns:1fr 1fr}.strip>div:nth-child(3){border-left:0;border-top:1px solid var(--border-1)}.c4>div:nth-child(4){border-top:1px solid var(--border-1)}.grid2,.split{grid-template-columns:1fr}h1{font-size:32px}.hero{padding:var(--s7) 0}}
+details{border:1px solid var(--border-1);background:var(--surface);margin-top:var(--s4)}
+summary{cursor:pointer;padding:14px var(--s6);font-family:var(--font-mono);font-size:var(--text-sm);color:var(--ink-2);list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-size:16px;color:var(--ink-3)}
+details[open] summary::after{content:'–'}
+details[open] summary{border-bottom:1px solid var(--border-1)}
+details .tbl{border:0}
+.take{font-size:var(--text-md);line-height:1.5;max-width:760px;margin:var(--s4) 0 0}
+.hi{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
+.hi .card .label{margin-bottom:10px}
+.hi .card .val{margin-bottom:6px}
+.hi .card p{margin:8px 0 0;font-size:13px;color:var(--ink-2)}
+@media (max-width:760px){.hi{grid-template-columns:1fr}}
+details{overflow:hidden}details .tbl{overflow-x:auto;max-width:100%}@media (max-width:760px){.val,.delta{white-space:normal}.strip>div{padding:14px 16px;min-width:0}.delta{display:block;margin:4px 0 0}}
+
+header.top{background:var(--surface-ink);border-bottom:1px solid rgba(255,255,255,.14)}
+header.top .mark b{color:#fff}header.top .label{color:var(--green-400)}
+header.top .sm{display:none}
+.hero-dark{background:var(--surface-ink);color:var(--text-on-ink)}
+.hero-dark .hero{padding:var(--s9) 0 0}
+.hero-dark .label{color:var(--green-400)}
+.hero-dark h1{font-size:56px;max-width:920px;margin:var(--s4) 0 var(--s5)}
+.hero-dark .hero p{color:#B9BEBE;max-width:640px}
+.score{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.14);margin-top:var(--s9)}
+.score>div{padding:var(--s7) var(--s7) var(--s8) 0}
+.score>div+div{border-left:1px solid rgba(255,255,255,.14);padding-left:var(--s7)}
+.score .big{font-size:64px;font-weight:600;letter-spacing:-0.05em;line-height:1;margin:var(--s3) 0 var(--s3);white-space:nowrap}
+.score .cap{font-size:15px;color:#B9BEBE;margin:0}
+.score .cap b{color:#fff;font-weight:600}
+section{border-top:1px solid var(--border-1);padding:var(--s9) 0}
+section.first{border-top:0}
+.sec-sub{font-size:var(--text-md);color:var(--ink-2);max-width:720px;margin:calc(-1*var(--s3)) 0 var(--s6)}
+/* verdict rows */
+.vd{background:var(--surface);border:1px solid var(--border-1)}
+.vd .row{display:grid;grid-template-columns:170px 1fr;gap:var(--s6);padding:var(--s6);border-top:1px solid var(--border-1)}
+.vd .row:first-child{border-top:0}
+.vd ul{margin:0;padding:0;list-style:none}
+.vd li{font-size:var(--text-md);line-height:1.45;padding:0 0 10px}
+.vd li:last-child{padding-bottom:0}
+.vd li b{font-weight:600}
+/* horizontal bars */
+.hb{display:grid;gap:10px}
+.hb-row{display:grid;grid-template-columns:var(--lw,150px) 1fr auto;gap:12px;align-items:center}
+.hb-l{font-size:13px;color:var(--ink-1);line-height:1.25}
+.hb-t{display:block;height:14px;background:var(--surface-sunken)}
+.hb-t i{display:block;height:100%;background:var(--green-700);transform-origin:left center}
+.hb-t i.lo{background:var(--green-200)}
+.hb-v{font-family:var(--font-mono);font-size:12px;color:var(--ink-1);min-width:56px;text-align:right;white-space:nowrap}
+.hb-cap{font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+.hb+.hb-cap{margin-top:var(--s5)}
+.panel{background:var(--surface);border:1px solid var(--border-1);padding:var(--s6);margin-top:var(--s4)}
+/* daily chart */
+.chart{background:var(--surface);border:1px solid var(--border-1);padding:var(--s6);margin-top:var(--s4)}
+.bands{display:grid;grid-template-columns:repeat(30,1fr);gap:3px;margin:var(--s4) 0 0}
+.bands div{border-top:2px solid var(--c);padding-top:6px;font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars{gap:3px;height:180px;padding-top:26px}.axis{gap:3px}
+.bar{position:relative}
+.bar i{transform-origin:center bottom}
+.bar i.p1{background:var(--green-200)}.bar i.p2{background:var(--green-400)}.bar i.p3{background:var(--green-700)}
+.bar s{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;margin:0;bottom:calc(var(--h) + 4px)}
+.bar s.l{left:0;transform:none}.bar s.r{left:auto;right:0;transform:none}
+.bands div:last-child{overflow:visible;display:flex;justify-content:flex-end}
+.bar:hover i{background:var(--green-800)}
+.bar:hover::after{content:attr(data-tip);position:absolute;bottom:calc(var(--h) + 6px);left:50%;transform:translateX(-50%);background:var(--surface-ink);color:#fff;font-family:var(--font-mono);font-size:11px;padding:4px 8px;white-space:nowrap;z-index:5;border-radius:2px}
+.bar:hover s{visibility:hidden}
+/* phase cards */
+.ph{background:var(--surface);border:1px solid var(--border-1);margin-top:var(--s4)}
+.ph .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:var(--s5) var(--s6);border-bottom:1px solid var(--border-1)}
+.ph .hd b{font-size:var(--text-lg);font-weight:600;letter-spacing:var(--tracking-tight)}
+.ph .hd .dot{display:inline-block;width:10px;height:10px;background:var(--c);margin-right:10px}
+.ph .strip{border:0}
+.ph p{margin:0;padding:var(--s4) var(--s6) var(--s5);border-top:1px solid var(--border-1);color:var(--ink-2)}
+/* insights */
+.ins{gap:var(--s4)}
+.ins .card{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--s8);padding:var(--s7)}
+.ins .card .num{display:flex;align-items:center;gap:12px;margin-bottom:var(--s3)}
+.ins .card h3{font-size:22px;letter-spacing:var(--tracking-tight);line-height:1.2;margin-bottom:var(--s3)}
+.ins .card p{color:var(--ink-2);font-size:15px;margin:0}
+.ins .card p b{color:var(--ink-1);font-weight:600}
+.viz{border-left:1px solid var(--border-1);padding-left:var(--s7);display:flex;flex-direction:column;justify-content:center}
+.stat{font-size:64px;font-weight:600;letter-spacing:-0.05em;line-height:1;color:var(--ink-1)}
+.stat.acc{color:var(--accent)}
+.stat-l{font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--ink-3);margin-top:10px;line-height:1.6}
+.meter{height:14px;background:var(--surface-sunken);margin-top:var(--s4)}
+.meter i{display:block;height:100%;background:var(--green-700);transform-origin:left center}
+.dark-band{background:var(--surface-ink);color:var(--text-on-ink);padding:var(--s9) 0}
+.dark-band .label{color:var(--green-400)}
+.dark-band h2{color:#fff;margin-bottom:0;font-size:40px;letter-spacing:var(--tracking-tighter)}
+/* motion */
+@media (prefers-reduced-motion:no-preference){
+.js .anim .hb-t i,.js .anim .meter i{transform:scaleX(0);transition:transform 700ms cubic-bezier(.2,.7,.2,1)}
+.js .anim .bar i{transform:scaleY(0);transition:transform 600ms cubic-bezier(.2,.7,.2,1)}
+.js .anim.in .hb-t i,.js .anim.in .meter i{transform:scaleX(1)}
+.js .anim.in .bar i{transform:scaleY(1)}
+.js .anim .bar s{opacity:0;transition:opacity 300ms ease-out 500ms}.js .anim.in .bar s{opacity:1}
+}
+@media (max-width:760px){
+header.top .lg{display:none}header.top .sm{display:inline}
+.hero-dark h1{font-size:34px}.hero-dark .hero{padding-top:var(--s7)}
+.score{grid-template-columns:1fr;margin-top:var(--s7)}.score>div{padding:var(--s6) 0}.score>div+div{border-left:0;border-top:1px solid rgba(255,255,255,.14);padding-left:0}
+.score .big{font-size:52px}
+section{padding:var(--s8) 0}
+.vd .row{grid-template-columns:1fr;gap:12px;padding:18px 16px}
+.panel,.chart{padding:16px}
+.hb-row{grid-template-columns:var(--lwm,110px) 1fr auto;gap:8px}
+.bands div{font-size:9px;letter-spacing:.02em}
+.bars{height:150px}
+.ph .hd{padding:14px 16px}.ph p{padding:12px 16px 14px}
+.ins .card{grid-template-columns:1fr;gap:var(--s5);padding:20px 16px}
+.viz{border-left:0;border-top:1px solid var(--border-1);padding:var(--s5) 0 0}
+.stat{font-size:52px}
+.dark-band{padding:var(--s8) 0}.dark-band h2{font-size:30px}
+summary{padding:14px 16px}.axis span{font-size:9px}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body><header class="top"><div class="wrap"><span class="mark"><i></i><b>Grovae</b></span><span class="label"><span class="lg">Nishorama · November 2026 · CRM report</span><span class="sm">Nov 2026 · CRM report</span></span></div></header>
+
+<div class="hero-dark"><div class="wrap">
+<div class="hero">
+  <div class="label">WhatsApp, email, SMS, app push · India + Global · 1–30 Nov 2026</div>
+  <h1>Flows and the build-up carried November. Sale-day broadcasts didn't.</h1>
+  <p>Global ran early access and BFCM week. India ran four Black Friday days. This is what the owned channels brought in during each phase, and what the team should take from it.</p>
+</div>
+<div class="score">
+  <div><div class="label">India · CRM revenue</div><div class="big">₹30.8 L</div><p class="cap"><b>15.1%</b> of the store's ₹2.04 Cr · WhatsApp, email, app push</p></div>
+  <div><div class="label">Global · CRM revenue</div><div class="big">$31.8k</div><p class="cap"><b>10.5%</b> of the store's $303.8k · email and SMS</p></div>
+</div>
+</div></div>
+
+<div class="wrap">
+<section class="first">
+  <div class="label">In short</div>
+  <h2>What worked, what didn't, what to fix</h2>
+  <div class="vd">
+<div class="row"><div><span class="badge b-ok"><i></i>Worked</span></div><ul>
+ <li><b>Flows and journeys.</b> 75% of Global CRM revenue came from flows. WhatsApp journeys made ₹8.1 L in India.</li>
+ <li><b>The WhatsApp build-up.</b> Seven messages before the India sale made ₹4.9 L at 15.6× the spend.</li>
+ <li><b>Launch night.</b> One message to 1,152 early-access applicants made ₹1.75 L. Two app pushes made ₹60.8k.</li></ul></div>
+<div class="row"><div><span class="badge b-warn"><i></i>Didn't work</span></div><ul>
+ <li><b>Sale-day WhatsApp broadcasts.</b> 5.6× on 16 sends, and Sunday's four cost more than they made.</li>
+ <li><b>Daily deal codes.</b> 8 orders in Global across four days. Two India codes show zero.</li>
+ <li><b>Reach bursts on email.</b> Global click rate fell to 0.4% and 394 people unsubscribed in BFCM week.</li></ul></div>
+<div class="row"><div><span class="badge b-bad"><i></i>Fix</span> <span class="mono" style="margin-left:6px">first</span></div><ul>
+ <li><b>WhatsApp delivery.</b> Only 54% of broadcasts arrived.</li>
+ <li><b>Codes at checkout.</b> Test every code on the live checkout, and switch APP10 off before a sale.</li>
+ <li><b>The Global pop-up.</b> New email subscribers fell from 330 to 143 a day.</li></ul></div>
+</div>
+</section>
+
+<section>
+  <div class="label">India</div>
+  <h2>₹30.8 L attributed · 15.1% of the store</h2>
+  <p class="sec-sub">26 normal days, then up to 50% off on 27–30 Nov, with early access for the list from 11 PM on 26 Nov and one list-only deal a day.</p>
+  <div class="strip c4"><div><div><span class="val hero">₹30.8 L</span></div><div class="label sub">CRM revenue · store did ₹2.04 Cr</div></div><div><div><span class="val">₹17.2 L</span></div><div class="label sub">WhatsApp · journeys + broadcasts</div></div><div><div><span class="val">₹11.6 L</span></div><div class="label sub">Email · 547 orders</div></div><div><div><span class="val">₹2.07 L</span></div><div class="label sub">App push · 95 orders</div></div></div>
+  <div class="panel anim"><div class="hb-cap">Where it came from</div><div class="hb" style="--lw:150px;--lwm:110px"><div class="hb-row"><span class="hb-l">Email</span><span class="hb-t"><i class="" style="width:100.0%"></i></span><span class="hb-v">₹11.6 L</span></div><div class="hb-row"><span class="hb-l">WhatsApp broadcasts</span><span class="hb-t"><i class="" style="width:78.5%"></i></span><span class="hb-v">₹9.1 L</span></div><div class="hb-row"><span class="hb-l">WhatsApp journeys</span><span class="hb-t"><i class="" style="width:69.9%"></i></span><span class="hb-v">₹8.1 L</span></div><div class="hb-row"><span class="hb-l">App push</span><span class="hb-t"><i class="" style="width:17.9%"></i></span><span class="hb-v">₹2.07 L</span></div></div></div>
+  <p class="take">WhatsApp broadcasts cost ₹1.13 L and returned 8.0×. 11,900 new email subscribers, 5,288 of them in the four sale days.</p>
+  <div class="chart anim"><div class="label">Store revenue per day · for context</div><div class="bars"><div class="bar" style="--h:50.0%" data-tip="1 Nov · ₹11.1 L"><s class="l">₹11.1 L</s><i class="p1" style="height:50.0%"></i></div><div class="bar" style="--h:43.2%" data-tip="2 Nov · ₹9.6 L"><i class="p1" style="height:43.2%"></i></div><div class="bar" style="--h:44.0%" data-tip="3 Nov · ₹9.8 L"><i class="p1" style="height:44.0%"></i></div><div class="bar" style="--h:32.0%" data-tip="4 Nov · ₹7.1 L"><i class="p1" style="height:32.0%"></i></div><div class="bar" style="--h:19.8%" data-tip="5 Nov · ₹4.4 L"><i class="p1" style="height:19.8%"></i></div><div class="bar" style="--h:16.5%" data-tip="6 Nov · ₹3.7 L"><i class="p1" style="height:16.5%"></i></div><div class="bar" style="--h:14.6%" data-tip="7 Nov · ₹3.2 L"><i class="p1" style="height:14.6%"></i></div><div class="bar" style="--h:14.0%" data-tip="8 Nov · ₹3.1 L"><i class="p1" style="height:14.0%"></i></div><div class="bar" style="--h:16.9%" data-tip="9 Nov · ₹3.7 L"><i class="p1" style="height:16.9%"></i></div><div class="bar" style="--h:17.8%" data-tip="10 Nov · ₹4.0 L"><i class="p1" style="height:17.8%"></i></div><div class="bar" style="--h:18.2%" data-tip="11 Nov · ₹4.0 L"><i class="p1" style="height:18.2%"></i></div><div class="bar" style="--h:18.7%" data-tip="12 Nov · ₹4.1 L"><i class="p1" style="height:18.7%"></i></div><div class="bar" style="--h:16.4%" data-tip="13 Nov · ₹3.6 L"><i class="p1" style="height:16.4%"></i></div><div class="bar" style="--h:15.0%" data-tip="14 Nov · ₹3.3 L"><i class="p1" style="height:15.0%"></i></div><div class="bar" style="--h:21.9%" data-tip="15 Nov · ₹4.9 L"><i class="p1" style="height:21.9%"></i></div><div class="bar" style="--h:22.6%" data-tip="16 Nov · ₹5.0 L"><i class="p1" style="height:22.6%"></i></div><div class="bar" style="--h:27.0%" data-tip="17 Nov · ₹6.0 L"><i class="p1" style="height:27.0%"></i></div><div class="bar" style="--h:21.8%" data-tip="18 Nov · ₹4.8 L"><i class="p1" style="height:21.8%"></i></div><div class="bar" style="--h:20.1%" data-tip="19 Nov · ₹4.5 L"><i class="p1" style="height:20.1%"></i></div><div class="bar" style="--h:18.9%" data-tip="20 Nov · ₹4.2 L"><i class="p1" style="height:18.9%"></i></div><div class="bar" style="--h:17.2%" data-tip="21 Nov · ₹3.8 L"><i class="p1" style="height:17.2%"></i></div><div class="bar" style="--h:14.9%" data-tip="22 Nov · ₹3.3 L"><i class="p1" style="height:14.9%"></i></div><div class="bar" style="--h:19.0%" data-tip="23 Nov · ₹4.2 L"><i class="p1" style="height:19.0%"></i></div><div class="bar" style="--h:21.8%" data-tip="24 Nov · ₹4.8 L"><i class="p1" style="height:21.8%"></i></div><div class="bar" style="--h:13.2%" data-tip="25 Nov · ₹2.9 L"><i class="p1" style="height:13.2%"></i></div><div class="bar" style="--h:27.0%" data-tip="26 Nov · ₹6.0 L"><i class="p1" style="height:27.0%"></i></div><div class="bar" style="--h:100.0%" data-tip="27 Nov · ₹22.2 L"><s class="">₹22.2 L</s><i class="p3" style="height:100.0%"></i></div><div class="bar" style="--h:81.0%" data-tip="28 Nov · ₹18.0 L"><i class="p3" style="height:81.0%"></i></div><div class="bar" style="--h:74.5%" data-tip="29 Nov · ₹16.5 L"><i class="p3" style="height:74.5%"></i></div><div class="bar" style="--h:81.5%" data-tip="30 Nov · ₹18.1 L"><i class="p3" style="height:81.5%"></i></div></div><div class="axis"><span>1</span><span></span><span></span><span></span><span>5</span><span></span><span></span><span></span><span></span><span>10</span><span></span><span></span><span></span><span></span><span>15</span><span></span><span></span><span></span><span></span><span>20</span><span></span><span></span><span></span><span></span><span>25</span><span></span><span></span><span></span><span></span><span>30</span></div><div class="bands"><div style="grid-column:span 26;--c:var(--green-200)">BAU · 1–26 Nov</div><div style="grid-column:span 4;--c:var(--green-700)">Black Friday</div></div></div>
+  <div class="ph"><div class="hd"><b><span class="dot" style="--c:var(--green-200)"></span>BAU</b><span class="label">1–26 Nov · store ₹5.0 L a day</span></div><div class="strip c4"><div><div><span class="val">₹18.8 L</span></div><div class="label sub">CRM revenue · 14.6% of store</div></div><div><div><span class="val">₹11.9 L</span></div><div class="label sub">WhatsApp</div></div><div><div><span class="val">₹6.3 L</span></div><div class="label sub">Email · 328 orders</div></div><div><div><span class="val">₹0.61 L</span></div><div class="label sub">App push · 2 pushes</div></div></div><p>WhatsApp journeys ₹6.6 L, broadcasts ₹5.3 L. ₹4.9 L of the broadcast number came from seven Black Friday messages sent on 23–26 Nov, before the sale opened. Both app pushes went out on launch night, 26 Nov, and brought 34 orders.</p></div><div class="ph"><div class="hd"><b><span class="dot" style="--c:var(--green-700)"></span>Black Friday</b><span class="label">27–30 Nov · store ₹18.7 L a day · 3.8× BAU</span></div><div class="strip c4"><div><div><span class="val">₹12.0 L</span></div><div class="label sub">CRM revenue · 16.0% of store</div></div><div><div><span class="val">₹5.3 L</span></div><div class="label sub">WhatsApp</div></div><div><div><span class="val">₹5.2 L</span></div><div class="label sub">Email · 219 orders</div></div><div><div><span class="val">₹1.46 L</span></div><div class="label sub">App push · 20 pushes</div></div></div><p>Sixteen WhatsApp broadcasts made ₹3.8 L at 5.6× the spend, and the Black Friday journeys added ₹1.5 L. Twenty app pushes brought 61 orders at no cost. 5,288 new email subscribers in four days, against 254 a day before.</p></div>
+</section>
+
+<section>
+  <div class="label">Global</div>
+  <h2>$31.8k attributed · 10.5% of the store</h2>
+  <p class="sec-sub">Up to 50% off with early access from 6 Nov, then up to 60% off from 24 Nov with one list-only deal a day on 27–30 Nov.</p>
+  <div class="strip c4"><div><div><span class="val hero">$31.8k</span></div><div class="label sub">CRM revenue · store did $303.8k</div></div><div><div><span class="val">292</span></div><div class="label sub">Orders from email and SMS</div></div><div><div><span class="val">75%</span></div><div class="label sub">Came from flows · $24.0k</div></div><div><div><span class="val">$11.7k</span></div><div class="label sub">SMS · 37% of CRM revenue</div></div></div>
+  <div class="panel anim"><div class="hb-cap">Where it came from</div><div class="hb" style="--lw:150px;--lwm:110px"><div class="hb-row"><span class="hb-l">Email flows</span><span class="hb-t"><i class="" style="width:100.0%"></i></span><span class="hb-v">$15.2k</span></div><div class="hb-row"><span class="hb-l">SMS flows</span><span class="hb-t"><i class="" style="width:57.2%"></i></span><span class="hb-v">$8.7k</span></div><div class="hb-row"><span class="hb-l">Email campaigns</span><span class="hb-t"><i class="" style="width:31.7%"></i></span><span class="hb-v">$4.8k</span></div><div class="hb-row"><span class="hb-l">SMS campaigns</span><span class="hb-t"><i class="" style="width:19.6%"></i></span><span class="hb-v">$3.0k</span></div></div></div>
+  <p class="take">Email $20.1k, SMS $11.7k. 6,252 new email subscribers and 1,356 on SMS.</p>
+  <div class="chart anim"><div class="label">Store revenue per day · for context</div><div class="bars"><div class="bar" style="--h:23.4%" data-tip="1 Nov · $4.8k"><i class="p1" style="height:23.4%"></i></div><div class="bar" style="--h:21.8%" data-tip="2 Nov · $4.4k"><i class="p1" style="height:21.8%"></i></div><div class="bar" style="--h:16.6%" data-tip="3 Nov · $3.4k"><i class="p1" style="height:16.6%"></i></div><div class="bar" style="--h:12.1%" data-tip="4 Nov · $2.5k"><i class="p1" style="height:12.1%"></i></div><div class="bar" style="--h:12.9%" data-tip="5 Nov · $2.6k"><i class="p1" style="height:12.9%"></i></div><div class="bar" style="--h:29.5%" data-tip="6 Nov · $6.0k"><i class="p2" style="height:29.5%"></i></div><div class="bar" style="--h:68.9%" data-tip="7 Nov · $14.0k"><i class="p2" style="height:68.9%"></i></div><div class="bar" style="--h:80.0%" data-tip="8 Nov · $16.3k"><i class="p2" style="height:80.0%"></i></div><div class="bar" style="--h:83.8%" data-tip="9 Nov · $17.1k"><i class="p2" style="height:83.8%"></i></div><div class="bar" style="--h:68.4%" data-tip="10 Nov · $13.9k"><i class="p2" style="height:68.4%"></i></div><div class="bar" style="--h:86.5%" data-tip="11 Nov · $17.6k"><s class="">$17.6k</s><i class="p2" style="height:86.5%"></i></div><div class="bar" style="--h:63.8%" data-tip="12 Nov · $13.0k"><i class="p2" style="height:63.8%"></i></div><div class="bar" style="--h:66.6%" data-tip="13 Nov · $13.6k"><i class="p2" style="height:66.6%"></i></div><div class="bar" style="--h:70.3%" data-tip="14 Nov · $14.3k"><i class="p2" style="height:70.3%"></i></div><div class="bar" style="--h:69.8%" data-tip="15 Nov · $14.2k"><i class="p2" style="height:69.8%"></i></div><div class="bar" style="--h:47.1%" data-tip="16 Nov · $9.6k"><i class="p2" style="height:47.1%"></i></div><div class="bar" style="--h:33.8%" data-tip="17 Nov · $6.9k"><i class="p2" style="height:33.8%"></i></div><div class="bar" style="--h:25.4%" data-tip="18 Nov · $5.2k"><i class="p2" style="height:25.4%"></i></div><div class="bar" style="--h:26.1%" data-tip="19 Nov · $5.3k"><i class="p2" style="height:26.1%"></i></div><div class="bar" style="--h:30.0%" data-tip="20 Nov · $6.1k"><i class="p2" style="height:30.0%"></i></div><div class="bar" style="--h:33.0%" data-tip="21 Nov · $6.7k"><i class="p2" style="height:33.0%"></i></div><div class="bar" style="--h:34.9%" data-tip="22 Nov · $7.1k"><i class="p2" style="height:34.9%"></i></div><div class="bar" style="--h:28.4%" data-tip="23 Nov · $5.8k"><i class="p2" style="height:28.4%"></i></div><div class="bar" style="--h:26.7%" data-tip="24 Nov · $5.4k"><i class="p3" style="height:26.7%"></i></div><div class="bar" style="--h:26.0%" data-tip="25 Nov · $5.3k"><i class="p3" style="height:26.0%"></i></div><div class="bar" style="--h:78.3%" data-tip="26 Nov · $16.0k"><i class="p3" style="height:78.3%"></i></div><div class="bar" style="--h:100.0%" data-tip="27 Nov · $20.4k"><s class="">$20.4k</s><i class="p3" style="height:100.0%"></i></div><div class="bar" style="--h:75.3%" data-tip="28 Nov · $15.3k"><i class="p3" style="height:75.3%"></i></div><div class="bar" style="--h:64.4%" data-tip="29 Nov · $13.1k"><i class="p3" style="height:64.4%"></i></div><div class="bar" style="--h:86.1%" data-tip="30 Nov · $17.6k"><i class="p3" style="height:86.1%"></i></div></div><div class="axis"><span>1</span><span></span><span></span><span></span><span>5</span><span></span><span></span><span></span><span></span><span>10</span><span></span><span></span><span></span><span></span><span>15</span><span></span><span></span><span></span><span></span><span>20</span><span></span><span></span><span></span><span></span><span>25</span><span></span><span></span><span></span><span></span><span>30</span></div><div class="bands"><div style="grid-column:span 5;--c:var(--green-200)">BAU</div><div style="grid-column:span 18;--c:var(--green-400)">Early access · 6–23 Nov</div><div style="grid-column:span 7;--c:var(--green-700)">BFCM week</div></div></div>
+  <div class="ph"><div class="hd"><b><span class="dot" style="--c:var(--green-200)"></span>BAU</b><span class="label">1–5 Nov · store $3.5k a day</span></div><div class="strip c4"><div><div><span class="val">$4.1k</span></div><div class="label sub">CRM revenue · 23.4% of store</div></div><div><div><span class="val">36</span></div><div class="label sub">Orders from CRM</div></div><div><div><span class="val">$3.7k</span></div><div class="label sub">Flows</div></div><div><div><span class="val">$495</span></div><div class="label sub">Campaigns · 1 email</div></div></div><p>A quiet week. Flows carried it, and 36 of 142 orders came through email or SMS.</p></div><div class="ph"><div class="hd"><b><span class="dot" style="--c:var(--green-400)"></span>Early access</b><span class="label">6–23 Nov · store $10.7k a day · 3.0× BAU</span></div><div class="strip c4"><div><div><span class="val">$17.0k</span></div><div class="label sub">CRM revenue · 8.8% of store</div></div><div><div><span class="val">147</span></div><div class="label sub">Orders from CRM</div></div><div><div><span class="val">$14.9k</span></div><div class="label sub">Flows</div></div><div><div><span class="val">$2.1k</span></div><div class="label sub">Campaigns · 6 emails, 1 text</div></div></div><p>Almost all of it came from the early-access welcome, browse and checkout flows. The first ten days ran at $14.0k a day in the store; the last eight at $6.6k. Eighteen days is a long time to hold attention.</p></div><div class="ph"><div class="hd"><b><span class="dot" style="--c:var(--green-700)"></span>BFCM week</b><span class="label">24–30 Nov · store $13.3k a day · 3.8× BAU</span></div><div class="strip c4"><div><div><span class="val">$10.6k</span></div><div class="label sub">CRM revenue · 11.4% of store</div></div><div><div><span class="val">109</span></div><div class="label sub">Orders from CRM</div></div><div><div><span class="val">$5.4k</span></div><div class="label sub">Flows</div></div><div><div><span class="val">$5.2k</span></div><div class="label sub">Campaigns · 8 emails, 6 texts</div></div></div><p>The 24 Nov start changed nothing: $5.4k a day on 24–25 Nov, a little under the week before. Sales moved from Thanksgiving, $16.5k a day on 26–30 Nov.</p></div>
+</section>
+</div>
+
+<div class="dark-band"><div class="wrap"><div class="label">For the team</div><h2>Nine things to take from November</h2></div></div>
+
+<div class="wrap">
+<section class="first" style="padding-top:var(--s7)">
+  <div class="ins"><div class="card anim"><div><div class="num"><span>01</span><span class="badge b-ok"><i></i>Worked</span></div><h3>Automated messages out-earned broadcasts on every channel.</h3><p>Global flows made <b>$24.0k of the $31.8k</b> from 44k sends. Campaigns made $7.8k from 87k. In India, WhatsApp journeys made <b>₹8.1 L from 41k people</b>; 24 broadcasts made ₹9.1 L from 942k sends. The welcome, browse and checkout setups are where the money is. Keep them current for every sale phase.</p></div><div class="viz"><div class="hb-cap">Global · revenue per message</div><div class="hb" style="--lw:110px;--lwm:110px"><div class="hb-row"><span class="hb-l">Flows</span><span class="hb-t"><i class="" style="width:100.0%"></i></span><span class="hb-v">$0.54</span></div><div class="hb-row"><span class="hb-l">Campaigns</span><span class="hb-t"><i class="lo" style="width:16.6%"></i></span><span class="hb-v">$0.09</span></div></div><div class="hb-cap">India WhatsApp · revenue per message</div><div class="hb" style="--lw:110px;--lwm:110px"><div class="hb-row"><span class="hb-l">Journeys</span><span class="hb-t"><i class="" style="width:100.0%"></i></span><span class="hb-v">₹19.8</span></div><div class="hb-row"><span class="hb-l">Broadcasts</span><span class="hb-t"><i class="lo" style="width:4.9%"></i></span><span class="hb-v">₹1.0</span></div></div></div></div><div class="card anim"><div><div class="num"><span>02</span><span class="badge b-ok"><i></i>Worked</span></div><h3>WhatsApp was won before the sale opened. Again.</h3><p>Seven messages in the four days before the sale made <b>₹4.9 L at 15.6× the spend</b>. Sixteen messages on the four sale days made ₹3.8 L at 5.6×. One message to the 1,152 people who applied for early access made ₹1.75 L on a ₹168 spend, and 1 in 18 ordered. App push showed the same thing: the two launch-night pushes made ₹60.8k, 29% of what all 22 pushes made. Same pattern as Diwali: build the applied list bigger, and spend the creative before launch.</p></div><div class="viz"><div class="hb-cap">Return on WhatsApp broadcast spend</div><div class="hb" style="--lw:150px;--lwm:130px"><div class="hb-row"><span class="hb-l">23–26 Nov · before</span><span class="hb-t"><i class="" style="width:100.0%"></i></span><span class="hb-v">15.6×</span></div><div class="hb-row"><span class="hb-l">27–30 Nov · sale days</span><span class="hb-t"><i class="lo" style="width:35.5%"></i></span><span class="hb-v">5.6×</span></div></div></div></div><div class="card anim"><div><div class="num"><span>03</span><span class="badge b-bad"><i></i>Fix</span></div><h3>Half the WhatsApp sends never arrived.</h3><p>942k sent, 511k delivered: <b>54%</b>. Five sends failed for 35–68% of people and four more reached under a fifth of their list. Read rate fell from 48% to 15% through the week. Sunday's four broadcasts cost ₹16.1k and returned ₹14.0k. Next sale: one broadcast a day, to people who read the last one, and a call with Bitespeed on why the night reminders fail.</p></div><div class="viz"><div class="stat">54%</div><div class="stat-l">of WhatsApp broadcasts delivered<br>510,846 of 942,466</div><div class="meter"><i style="width:54.2031224468575%"></i></div></div></div><div class="card anim"><div><div class="num"><span>04</span><span class="badge b-bad"><i></i>Fix</span></div><h3>The daily deal codes were hardly used.</h3><p>Global: <b>8 orders in four days</b> (FREEPANTS 1, TEN75 4, MYSTERYGIFT 0, CYBER20 3). India: PANTS1999 29, SAT200 27, <b>SUN300 0, LAST500 0</b>. Zero orders on a code that went to the whole list usually means it did not work at checkout. Check SUN300, LAST500 and MYSTERYGIFT in Shopify and GoKwik, and test every code on the live checkout before it is sent. The sitewide offers did the selling: Save ₹450 (354 orders), free pants (314), Save ₹600 (127).</p></div><div class="viz"><div class="hb-cap">India orders by offer · light = sitewide, dark = daily deal code</div><div class="hb" style="--lw:110px;--lwm:110px"><div class="hb-row"><span class="hb-l">Save ₹450</span><span class="hb-t"><i class="lo" style="width:100.0%"></i></span><span class="hb-v">354</span></div><div class="hb-row"><span class="hb-l">Free pants</span><span class="hb-t"><i class="lo" style="width:88.7%"></i></span><span class="hb-v">314</span></div><div class="hb-row"><span class="hb-l">Save ₹600</span><span class="hb-t"><i class="lo" style="width:35.9%"></i></span><span class="hb-v">127</span></div><div class="hb-row"><span class="hb-l">PANTS1999</span><span class="hb-t"><i class="" style="width:8.2%"></i></span><span class="hb-v">29</span></div><div class="hb-row"><span class="hb-l">SAT200</span><span class="hb-t"><i class="" style="width:7.6%"></i></span><span class="hb-v">27</span></div><div class="hb-row"><span class="hb-l">SUN300</span><span class="hb-t"><i class="" style="width:0.0%"></i></span><span class="hb-v">0</span></div><div class="hb-row"><span class="hb-l">LAST500</span><span class="hb-t"><i class="" style="width:0.0%"></i></span><span class="hb-v">0</span></div></div></div></div><div class="card anim"><div><div class="num"><span>05</span><span class="badge b-bad"><i></i>Fix</span></div><h3>Evergreen codes stacked on the sale again.</h3><p>APP10 was meant to be off for the four days. It was used on <b>433 Black Friday orders worth ₹7.5 L</b>. This was learning number three after Diwali. It needs a named owner on the client side and a line on the pre-sale checklist.</p></div><div class="viz"><div class="stat">433</div><div class="stat-l">Black Friday orders used APP10<br>worth ₹7.5 L</div></div></div><div class="card anim"><div><div class="num"><span>06</span><span class="badge b-warn"><i></i>Watch</span></div><h3>Clicks fell as volume went up.</h3><p>Global campaign emails: <b>1.7% clicked in BAU, 1.0% in early access, 0.4% in BFCM week</b>, as sends went from 4k to 20k to 49k. India went from 0.49% to 0.19%. In BFCM week Global lost 394 email and 233 SMS subscribers, and gained 143 on SMS. Sale-day reach bursts are being paid for in list size. Send the deal emails to people who clicked in the last 30 days first, and widen only if they respond.</p></div><div class="viz"><div class="hb-cap">Global · campaign email click rate</div><div class="hb" style="--lw:110px;--lwm:110px"><div class="hb-row"><span class="hb-l">BAU</span><span class="hb-t"><i class="" style="width:100.0%"></i></span><span class="hb-v">1.7%</span></div><div class="hb-row"><span class="hb-l">Early access</span><span class="hb-t"><i class="" style="width:58.2%"></i></span><span class="hb-v">1.0%</span></div><div class="hb-row"><span class="hb-l">BFCM week</span><span class="hb-t"><i class="" style="width:23.6%"></i></span><span class="hb-v">0.4%</span></div></div></div></div><div class="card anim"><div><div class="num"><span>07</span><span class="badge b-warn"><i></i>Watch</span></div><h3>Global list growth slowed as orders climbed.</h3><p>New email subscribers went from <b>330 a day in BAU to 200 in early access and 143 in BFCM week</b>. SMS went from 95 a day to 41 to 20. Orders went the other way: 28 a day, then 103, then 152. The pop-up changed on 6 Nov, so that is the first place to look.</p></div><div class="viz"><div class="hb-cap">Global · new email subscribers a day</div><div class="hb" style="--lw:110px;--lwm:110px"><div class="hb-row"><span class="hb-l">BAU</span><span class="hb-t"><i class="" style="width:100.0%"></i></span><span class="hb-v">330</span></div><div class="hb-row"><span class="hb-l">Early access</span><span class="hb-t"><i class="" style="width:60.6%"></i></span><span class="hb-v">200</span></div><div class="hb-row"><span class="hb-l">BFCM week</span><span class="hb-t"><i class="" style="width:43.3%"></i></span><span class="hb-v">143</span></div></div><div class="hb-cap">Global · orders a day</div><div class="hb" style="--lw:110px;--lwm:110px"><div class="hb-row"><span class="hb-l">BAU</span><span class="hb-t"><i class="lo" style="width:18.6%"></i></span><span class="hb-v">28</span></div><div class="hb-row"><span class="hb-l">Early access</span><span class="hb-t"><i class="lo" style="width:67.9%"></i></span><span class="hb-v">103</span></div><div class="hb-row"><span class="hb-l">BFCM week</span><span class="hb-t"><i class="lo" style="width:100.0%"></i></span><span class="hb-v">152</span></div></div></div></div><div class="card anim"><div><div class="num"><span>08</span><span class="badge b-n"><i></i>Focus</span></div><h3>In Global, CRM's job is the second order.</h3><p><b>86% of November orders were first orders</b>, in every phase. CRM's share was 23% in BAU and 9%–11% once sale traffic arrived. That is 2,625 new customers in a month. December is the welcome and post-purchase work that brings them back.</p></div><div class="viz"><div class="stat">86%</div><div class="stat-l">of Global orders in November<br>were first orders</div><div class="meter"><i style="width:85.5327468230694%"></i></div></div></div><div class="card anim"><div><div class="num"><span>09</span><span class="badge b-warn"><i></i>Watch</span></div><h3>A second India sale five weeks after Diwali was much smaller.</h3><p>Black Friday ran at <b>₹18.7 L a day against ₹49.8 L a day at Diwali</b>, WhatsApp broadcasts returned 8× against 18×, and app push made ₹2.1 L against ₹4.2 L. Same list, same mechanics, five weeks apart. Two big sales this close need different audiences or a different offer, not the same plan twice.</p></div><div class="viz"><div class="hb-cap">India · store revenue a day</div><div class="hb" style="--lw:140px;--lwm:120px"><div class="hb-row"><span class="hb-l">Diwali · Oct</span><span class="hb-t"><i class="lo" style="width:100.0%"></i></span><span class="hb-v">₹49.8 L</span></div><div class="hb-row"><span class="hb-l">Black Friday · Nov</span><span class="hb-t"><i class="" style="width:37.5%"></i></span><span class="hb-v">₹18.7 L</span></div></div></div></div></div>
+</section>
+
+<section>
+  <div class="label">The numbers behind it</div>
+  <h2>Detail, if you want it</h2>
+  <details><summary>Global · email and SMS by phase</summary><div class="tbl"><table><tr><th>Channel</th><th class="n">Recipients</th><th class="n">Clicked</th><th class="n">Unsubscribed</th><th class="n">Orders</th><th class="n">Revenue</th><th class="n">Per recipient</th></tr><tr><td>BAU · Email campaigns</td><td class="n">4,307</td><td class="n">1.70%</td><td class="n">0.47%</td><td class="n">4</td><td class="n">$495</td><td class="n">$0.11</td></tr><tr><td>BAU · Email flows</td><td class="n">8,418</td><td class="n">0.96%</td><td class="n">0.49%</td><td class="n">26</td><td class="n">$2,822</td><td class="n">$0.34</td></tr><tr><td>BAU · SMS flows</td><td class="n">937</td><td class="n">1.93%</td><td class="n">0.75%</td><td class="n">6</td><td class="n">$831</td><td class="n">$0.89</td></tr><tr><td>Early access · Email campaigns</td><td class="n">20,236</td><td class="n">0.99%</td><td class="n">0.67%</td><td class="n">13</td><td class="n">$1,227</td><td class="n">$0.06</td></tr><tr><td>Early access · SMS campaigns</td><td class="n">2,694</td><td class="n">1.50%</td><td class="n">0.64%</td><td class="n">6</td><td class="n">$880</td><td class="n">$0.33</td></tr><tr><td>Early access · Email flows</td><td class="n">22,988</td><td class="n">1.42%</td><td class="n">0.47%</td><td class="n">77</td><td class="n">$8,817</td><td class="n">$0.38</td></tr><tr><td>Early access · SMS flows</td><td class="n">5,191</td><td class="n">1.73%</td><td class="n">1.05%</td><td class="n">51</td><td class="n">$6,110</td><td class="n">$1.18</td></tr><tr><td>BFCM week · Email campaigns</td><td class="n">48,838</td><td class="n">0.40%</td><td class="n">0.64%</td><td class="n">32</td><td class="n">$3,107</td><td class="n">$0.06</td></tr><tr><td>BFCM week · SMS campaigns</td><td class="n">11,356</td><td class="n">1.02%</td><td class="n">0.99%</td><td class="n">18</td><td class="n">$2,112</td><td class="n">$0.19</td></tr><tr><td>BFCM week · Email flows</td><td class="n">4,656</td><td class="n">2.40%</td><td class="n">1.08%</td><td class="n">38</td><td class="n">$3,609</td><td class="n">$0.78</td></tr><tr><td>BFCM week · SMS flows</td><td class="n">2,284</td><td class="n">0.89%</td><td class="n">0.71%</td><td class="n">21</td><td class="n">$1,788</td><td class="n">$0.78</td></tr><tr class="total"><td>November · all email and SMS</td><td class="n">131,905</td><td class="n"></td><td class="n"></td><td class="n">292</td><td class="n">$31,799</td><td class="n">$0.24</td></tr></table></div></details>
+  <details><summary>Global · store context by phase</summary><div class="tbl"><table><tr><th>Phase</th><th class="n">Days</th><th class="n">Store revenue</th><th class="n">Per day</th><th class="n">Orders</th><th class="n">Order value</th><th class="n">First orders</th><th class="n">Email subs / day</th><th class="n">SMS subs / day</th></tr><tr><td>BAU</td><td class="n">5</td><td class="n">$17,706</td><td class="n">$3.5k</td><td class="n">142</td><td class="n">$125</td><td class="n">86%</td><td class="n">330</td><td class="n">95</td></tr><tr><td>Early access</td><td class="n">18</td><td class="n">$192,975</td><td class="n">$10.7k</td><td class="n">1,861</td><td class="n">$104</td><td class="n">85%</td><td class="n">200</td><td class="n">41</td></tr><tr><td>BFCM week</td><td class="n">7</td><td class="n">$93,128</td><td class="n">$13.3k</td><td class="n">1,066</td><td class="n">$87</td><td class="n">86%</td><td class="n">143</td><td class="n">20</td></tr><tr class="total"><td>November</td><td class="n">30</td><td class="n">$303,809</td><td class="n">$10.1k</td><td class="n">3,069</td><td class="n">$99</td><td class="n">86%</td><td class="n">208</td><td class="n">45</td></tr></table></div></details>
+  <details><summary>India · email by phase</summary><div class="tbl"><table><tr><th>Channel</th><th class="n">Recipients</th><th class="n">Clicked</th><th class="n">Bounced</th><th class="n">Orders</th><th class="n">Revenue</th></tr><tr><td>BAU · Email campaigns</td><td class="n">115,712</td><td class="n">0.49%</td><td class="n">0.4%</td><td class="n">114</td><td class="n">₹2.32 L</td></tr><tr><td>BAU · Email flows</td><td class="n">82,251</td><td class="n">0.67%</td><td class="n">3.6%</td><td class="n">214</td><td class="n">₹4.01 L</td></tr><tr><td>Black Friday · Email campaigns</td><td class="n">123,203</td><td class="n">0.19%</td><td class="n">0.7%</td><td class="n">170</td><td class="n">₹4.17 L</td></tr><tr><td>Black Friday · Email flows</td><td class="n">15,716</td><td class="n">0.61%</td><td class="n">4.7%</td><td class="n">49</td><td class="n">₹1.06 L</td></tr><tr class="total"><td>November · all email</td><td class="n">336,882</td><td class="n"></td><td class="n"></td><td class="n">547</td><td class="n">₹11.57 L</td></tr></table></div></details>
+  <details><summary>India · store context by phase</summary><div class="tbl"><table><tr><th>Phase</th><th class="n">Days</th><th class="n">Store revenue</th><th class="n">Per day</th><th class="n">Paid orders</th><th class="n">Order value</th><th class="n">First orders</th><th class="n">Email subs / day</th></tr><tr><td>BAU</td><td class="n">26</td><td class="n">₹1.29 Cr</td><td class="n">₹5.0 L</td><td class="n">5,233</td><td class="n">₹2,467</td><td class="n">61%</td><td class="n">254</td></tr><tr><td>Black Friday</td><td class="n">4</td><td class="n">₹74.7 L</td><td class="n">₹18.7 L</td><td class="n">3,139</td><td class="n">₹2,380</td><td class="n">57%</td><td class="n">1,322</td></tr><tr class="total"><td>November</td><td class="n">30</td><td class="n">₹2.04 Cr</td><td class="n">₹6.8 L</td><td class="n">8,372</td><td class="n">₹2,434</td><td class="n">60%</td><td class="n">397</td></tr></table></div></details>
+  <details><summary>India · WhatsApp broadcasts by day</summary><div class="tbl"><table><tr><th>Broadcasts</th><th class="n">Sends</th><th class="n">Sent</th><th class="n">Delivered</th><th class="n">Read</th><th class="n">Revenue</th><th class="n">Cost</th><th class="n">Return</th></tr><tr><td>BAU · Festive goodbye · 13 Nov</td><td class="n">1</td><td class="n">94,147</td><td class="n">93%</td><td class="n">33%</td><td class="n">₹0.37 L</td><td class="n">₹13.9k</td><td class="n">2.6×</td></tr><tr><td>Before the sale · 23–26 Nov</td><td class="n">7</td><td class="n">298,826</td><td class="n">45%</td><td class="n">53%</td><td class="n">₹4.94 L</td><td class="n">₹31.6k</td><td class="n">15.6×</td></tr><tr><td>Fri 27 · Deal 1</td><td class="n">3</td><td class="n">164,641</td><td class="n">62%</td><td class="n">23%</td><td class="n">₹2.24 L</td><td class="n">₹24.7k</td><td class="n">9.1×</td></tr><tr><td>Sat 28 · Deal 2</td><td class="n">3</td><td class="n">139,201</td><td class="n">51%</td><td class="n">32%</td><td class="n">₹0.65 L</td><td class="n">₹11.2k</td><td class="n">5.8×</td></tr><tr><td>Sun 29 · Deal 3</td><td class="n">4</td><td class="n">80,119</td><td class="n">53%</td><td class="n">25%</td><td class="n">₹0.14 L</td><td class="n">₹16.1k</td><td class="n">0.9×</td></tr><tr><td>Mon 30 · Deal 4 and last day</td><td class="n">6</td><td class="n">165,532</td><td class="n">45%</td><td class="n">17%</td><td class="n">₹0.73 L</td><td class="n">₹15.8k</td><td class="n">4.6×</td></tr><tr class="total"><td>All broadcasts</td><td class="n">24</td><td class="n">942,466</td><td class="n">54%</td><td class="n">33%</td><td class="n">₹9.07 L</td><td class="n">₹113.4k</td><td class="n">8.0×</td></tr></table></div></details>
+  <details><summary>India · WhatsApp journeys</summary><div class="tbl"><table><tr><th>Journey</th><th class="n">People</th><th class="n">Revenue</th><th class="n">Per person</th></tr><tr><td>Thu 26 · launch night</td><td class="n">2</td><td class="n">14,886</td><td class="n">293</td><td class="n">343</td><td class="n">34</td><td class="n">₹60.8k</td></tr><tr><td>Fri 27 · Deal 1</td><td class="n">5</td><td class="n">37,693</td><td class="n">255</td><td class="n">358</td><td class="n">30</td><td class="n">₹66.7k</td></tr><tr><td>Sat 28 · Deal 2</td><td class="n">4</td><td class="n">30,693</td><td class="n">136</td><td class="n">121</td><td class="n">9</td><td class="n">₹22.6k</td></tr><tr><td>Sun 29 · Deal 3</td><td class="n">5</td><td class="n">38,788</td><td class="n">202</td><td class="n">146</td><td class="n">12</td><td class="n">₹18.8k</td></tr><tr><td>Mon 30 · Deal 4 and last day</td><td class="n">6</td><td class="n">46,768</td><td class="n">206</td><td class="n">106</td><td class="n">10</td><td class="n">₹37.7k</td></tr><tr class="total"><td>All pushes</td><td class="n">22</td><td class="n">168,828</td><td class="n">1,092</td><td class="n">1,074</td><td class="n">95</td><td class="n">₹206.7k</td></tr></table></div></details>
+  <details><summary>India · app push by day</summary><div class="tbl"><table><tr><th>App push</th><th class="n">Pushes</th><th class="n">Sent</th><th class="n">Opened</th><th class="n">Add to cart</th><th class="n">Orders</th><th class="n">Revenue</th></tr><tr><td>Thu 26 · launch night</td><td class="n">2</td><td class="n">14,886</td><td class="n">293</td><td class="n">343</td><td class="n">34</td><td class="n">₹60.8k</td></tr><tr><td>Fri 27 · Deal 1</td><td class="n">5</td><td class="n">37,693</td><td class="n">255</td><td class="n">358</td><td class="n">30</td><td class="n">₹66.7k</td></tr><tr><td>Sat 28 · Deal 2</td><td class="n">4</td><td class="n">30,693</td><td class="n">136</td><td class="n">121</td><td class="n">9</td><td class="n">₹22.6k</td></tr><tr><td>Sun 29 · Deal 3</td><td class="n">5</td><td class="n">38,788</td><td class="n">202</td><td class="n">146</td><td class="n">12</td><td class="n">₹18.8k</td></tr><tr><td>Mon 30 · Deal 4 and last day</td><td class="n">6</td><td class="n">46,768</td><td class="n">206</td><td class="n">106</td><td class="n">10</td><td class="n">₹37.7k</td></tr><tr class="total"><td>All pushes</td><td class="n">22</td><td class="n">168,828</td><td class="n">1,092</td><td class="n">1,074</td><td class="n">95</td><td class="n">₹206.7k</td></tr></table></div></details>
+  <details><summary>Offers and codes used</summary><div class="tbl"><table><tr><th>India · 27–30 Nov</th><th class="n">Orders</th><th class="n">Revenue</th><th class="n">Basket</th></tr><tr><td>Save ₹450 · sitewide tier</td><td class="n">354</td><td class="n">₹14.84 L</td><td class="n">₹4,192</td></tr><tr><td>Free pants · sitewide</td><td class="n">314</td><td class="n">₹10.66 L</td><td class="n">₹3,396</td></tr><tr><td>Save ₹600 · sitewide tier</td><td class="n">127</td><td class="n">₹9.04 L</td><td class="n">₹7,118</td></tr><tr><td>Prepaid discount</td><td class="n">1,058</td><td class="n">₹16.79 L</td><td class="n">₹1,587</td></tr><tr><td>APP10 · evergreen app code</td><td class="n">433</td><td class="n">₹7.51 L</td><td class="n">₹1,734</td></tr><tr><td>NISHO10 · welcome code</td><td class="n">18</td><td class="n">₹0.28 L</td><td class="n">₹1,546</td></tr><tr><td>PANTS1999 · daily deal, Fri (with early access night)</td><td class="n">29</td><td class="n">₹0.38 L</td><td class="n">₹1,322</td></tr><tr><td>SAT200 · daily deal, Sat</td><td class="n">27</td><td class="n">₹0.45 L</td><td class="n">₹1,655</td></tr><tr><td>SUN300 · daily deal, Sun</td><td class="n">0</td><td class="n">–</td><td class="n">–</td></tr><tr><td>LAST500 · daily deal, Mon</td><td class="n">0</td><td class="n">–</td><td class="n">–</td></tr></table></div><div class="tbl"><table><tr><th>Global daily deal code</th><th class="n">Orders</th></tr><tr><td>FREEPANTS · Fri 27</td><td class="n">1</td></tr><tr><td>TEN75 · Sat 28</td><td class="n">4</td></tr><tr><td>MYSTERYGIFT · Sun 29</td><td class="n">0</td></tr><tr><td>CYBER20 · Mon 30</td><td class="n">3</td></tr></table></div></details>
+</section>
+
+<section>
+  <div class="label">Method</div>
+  <p class="mono" style="margin:0">Store revenue is Shopify, 1–30 Nov, in each store's own time zone (IST for India, US Eastern for Global). India paid orders leave out 961 zero-value exchange orders. Channel revenue is each platform's own attribution: Bitespeed for WhatsApp, Appbrew for app push, Klaviyo (Placed Order) for email and SMS. Klaviyo also credits orders from people who only opened, so read channel numbers as an upper bound; they are not additive across platforms. WhatsApp journeys are split between phases by journey name, since Bitespeed reports them for the month. App push is India only and all 22 pushes were Black Friday pushes; the two sent on 26 Nov are counted in BAU by send date. First orders are counted against each store's synced order history (India from Feb 2024, Global from Jan 2026). WhatsApp cost is Bitespeed message cost for broadcasts only. Revenue per message divides attributed revenue by messages sent (people reached, for journeys).</p>
+</section>
+</div>
+
+<footer><div class="wrap"><span class="mark" style="margin-bottom:12px"><i></i><b style="color:#fff">Grovae</b></span><div class="label">Nishorama · November 2026 · prepared 1 Dec 2026</div></div></footer>
+<script>
+(function(){var els=document.querySelectorAll('.anim');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0.2});
+els.forEach(function(e){io.observe(e)});})();
+</script>
+</body>
+</html>

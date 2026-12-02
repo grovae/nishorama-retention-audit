@@ -52,6 +52,7 @@ body{background:var(--bg);color:var(--ink-1);font-family:var(--sans);font-size:1
 .tbl .hd>div{padding:9px 18px;font-size:10px}
 .tbl .d{font-weight:600;letter-spacing:-.01em}
 .tbl .t{display:block;margin-top:5px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:400}
+.tbl.o .r{grid-template-columns:200px 1fr 1fr}
 .tbl .hl{background:var(--tint)}
 .tbl .hl .t{color:var(--green)}
 .tbl .q{font-weight:500}
@@ -83,6 +84,8 @@ footer{padding:20px 0 36px;font-family:var(--mono);font-size:10px;letter-spacing
   .tbl .r>div:last-child{padding-bottom:15px}
   .tbl .r>div+div{border-left:0}
   .tbl .t{display:inline;margin:0 0 0 8px}
+  .tbl.o .r{grid-template-columns:1fr}
+  .tbl .r>div[data-l]:before{content:attr(data-l);display:block;font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
   .ask .a{grid-template-columns:24px 1fr;gap:4px 10px}
   .ask .a>div:last-child{grid-column:2;text-align:left}
 }
@@ -113,17 +116,26 @@ footer{padding:20px 0 36px;font-family:var(--mono);font-size:10px;letter-spacing
     <div><span class="n">04</span><p><b>Each store plays to its strength.</b> Global runs on email and text. India runs on WhatsApp first, with email only to people who open.</p></div>
   </div>
 
+  <div class="sec"><span class="label">Proposed offers</span><h2>Three offer moments</h2><p>The flash sale offers apply at checkout on their own, with no code. In both November sales, spend and save built the biggest baskets and codes were barely used.</p></div>
+  <div class="tbl o">
+    <div class="r hd"><div class="label">When</div><div class="label">Global</div><div class="label">India</div></div>
+    <div class="r"><div class="d">Wed 9 to Thu 10 Dec<span class="t">Flash sale 1</span></div><div data-l="Global">$15 off above $99<br>$30 off above $149</div><div data-l="India">₹500 off above ₹2,999<br>₹1,000 off above ₹4,999</div></div>
+    <div class="r"><div class="d">Thu 17 Dec<span class="t">New buyers only · 24 hours</span></div><div data-l="Global">15% off the first order</div><div data-l="India">15% off the first order</div></div>
+    <div class="r"><div class="d">Sat 26 to Sun 27 Dec<span class="t">Flash sale 2</span></div><div data-l="Global">Same as flash sale 1</div><div data-l="India">Same as flash sale 1</div></div>
+  </div>
+  <p style="color:var(--ink-2);font-size:14px;margin-top:12px;max-width:760px">India amounts sit above the 10% the site already gives over ₹2,599. Standing codes such as APP10 should pause during each flash sale.</p>
+
   <div class="sec"><span class="label">Global · row.nishorama.com</span><h2>Global, day by day</h2><p>12 emails and 5 texts. Emails go at 9 AM New York.</p></div>
   <div class="tbl">
     <div class="r hd"><div class="label">When</div><div class="label">What we send</div><div class="label">The hook</div><div class="label">Sends</div></div>
     <div class="r"><div class="d">Thu 3 Dec<span class="t">No offer</span></div><div>A note from Ria asking for honest feedback. Replies also help our emails reach the inbox.</div><div><span class="q">"Rate us. 1/10 is allowed."</span></div><div class="s">1 email</div></div>
     <div class="r"><div class="d">Mon 7 Dec<span class="t">Full price</span></div><div>A gift guide for the person buying for her, sorted by price.</div><div><span class="q">"Skip the flowers. Gift her a fit."</span></div><div class="s">1 email</div></div>
-    <div class="r hl"><div class="d">Wed 9 to Thu 10 Dec<span class="t">Flash sale 1</span></div><div>48 hours. Ends on the last day to order for Christmas delivery.</div><div><span class="q">"48 hours. Your budget can sit this one out."</span></div><div class="s">2 emails<br>2 texts</div></div>
+    <div class="r hl"><div class="d">Wed 9 to Thu 10 Dec<span class="t">Flash sale 1</span></div><div>48 hours of spend and save: $15 off above $99, $30 off above $149. Ends on the last day to order for Christmas delivery.</div><div><span class="q">"48 hours. Your budget can sit this one out."</span></div><div class="s">2 emails<br>2 texts</div></div>
     <div class="r"><div class="d">Tue 15 Dec<span class="t">Full price</span></div><div>Party and New Year's outfits.</div><div><span class="q">"Dressed like the plan is actually happening."</span></div><div class="s">1 email</div></div>
-    <div class="r"><div class="d">Thu 17 Dec<span class="t">First-order deal</span></div><div>24 hours, only for people who have never bought. The email is a puzzle: decode the line and the answer is the code.</div><div><span class="q">"Decode the line, get the code."</span></div><div class="s">1 email</div></div>
+    <div class="r"><div class="d">Thu 17 Dec<span class="t">First-order deal</span></div><div>15% off the first order. 24 hours, only for people who have never bought. The email is a puzzle: decode the line and the answer is the code.</div><div><span class="q">"Decode the line, get the code."</span></div><div class="s">1 email</div></div>
     <div class="r"><div class="d">Sun 20 Dec<span class="t">Launch teaser</span></div><div>A behind-the-scenes teaser from Ria and Ramnek. Join the waitlist.</div><div><span class="q">"Something's coming. Ria won't say what."</span></div><div class="s">1 email</div></div>
     <div class="r"><div class="d">Tue 22 Dec<span class="t">Launch · date to confirm</span></div><div>NishoCrew gets it at 9 AM, everyone else at 10 AM. Each piece is introduced like a character.</div><div><span class="q">"She's here."</span></div><div class="s">2 emails<br>1 text</div></div>
-    <div class="r hl"><div class="d">Sat 26 to Sun 27 Dec<span class="t">Flash sale 2 · Boxing Day</span></div><div>48 hours. Boxing Day matters most in Australia, the UK and Canada, about 30% of Global orders.</div><div><span class="q">"One last plot twist before 2027."</span></div><div class="s">2 emails<br>2 texts</div></div>
+    <div class="r hl"><div class="d">Sat 26 to Sun 27 Dec<span class="t">Flash sale 2 · Boxing Day</span></div><div>48 hours of spend and save, same as flash sale 1. Boxing Day matters most in Australia, the UK and Canada, about 30% of Global orders.</div><div><span class="q">"One last plot twist before 2027."</span></div><div class="s">2 emails<br>2 texts</div></div>
     <div class="r"><div class="d">Wed 30 Dec<span class="t">No offer</span></div><div>A thank-you and the year in Nisho: most-worn piece, most "comment for link" piece.</div><div><span class="q">"Your year in Nisho."</span></div><div class="s">1 email</div></div>
   </div>
 
@@ -132,12 +144,12 @@ footer{padding:20px 0 36px;font-family:var(--mono);font-size:10px;letter-spacing
     <div class="r hd"><div class="label">When</div><div class="label">What we send</div><div class="label">The hook</div><div class="label">Sends</div></div>
     <div class="r"><div class="d">Thu 3 Dec<span class="t">No offer</span></div><div>A note from Ria asking for honest feedback. Replies also help our emails reach the inbox.</div><div><span class="q">"Rate us. 1/10 is allowed."</span></div><div class="s">1 email</div></div>
     <div class="r"><div class="d">Mon 7 Dec<span class="t">Full price</span></div><div>Wedding guest outfits for the season.</div><div><span class="q">"Wedding season, sorted."</span></div><div class="s">1 email<br>1 WhatsApp</div></div>
-    <div class="r hl"><div class="d">Wed 9 to Thu 10 Dec<span class="t">Flash sale 1</span></div><div>48 hours, for wedding and party season.</div><div><span class="q">"48 hours. Your budget can sit this one out."</span></div><div class="s">2 emails<br>3 WhatsApps<br>2 pushes</div></div>
+    <div class="r hl"><div class="d">Wed 9 to Thu 10 Dec<span class="t">Flash sale 1</span></div><div>48 hours of spend and save for wedding and party season: ₹500 off above ₹2,999, ₹1,000 off above ₹4,999.</div><div><span class="q">"48 hours. Your budget can sit this one out."</span></div><div class="s">2 emails<br>3 WhatsApps<br>2 pushes</div></div>
     <div class="r"><div class="d">Tue 15 Dec<span class="t">Full price</span></div><div>Christmas and New Year's party outfits.</div><div><span class="q">"Dressed like the plan is actually happening."</span></div><div class="s">1 email<br>1 push</div></div>
-    <div class="r"><div class="d">Thu 17 Dec<span class="t">First-order deal</span></div><div>24 hours, only for people who have never bought. Decode the line and the answer is the code.</div><div><span class="q">"Decode the line, get the code."</span></div><div class="s">1 email<br>1 WhatsApp</div></div>
+    <div class="r"><div class="d">Thu 17 Dec<span class="t">First-order deal</span></div><div>15% off the first order. 24 hours, only for people who have never bought. Decode the line and the answer is the code.</div><div><span class="q">"Decode the line, get the code."</span></div><div class="s">1 email<br>1 WhatsApp</div></div>
     <div class="r"><div class="d">Sun 20 Dec<span class="t">Launch teaser</span></div><div>A behind-the-scenes teaser from Ria and Ramnek. Join the waitlist.</div><div><span class="q">"Something's coming. Ria won't say what."</span></div><div class="s">1 email<br>1 WhatsApp<br>1 push</div></div>
     <div class="r"><div class="d">Tue 22 Dec<span class="t">Launch · date to confirm</span></div><div>NishoCrew first, everyone else an hour later. Each piece is introduced like a character.</div><div><span class="q">"She's here."</span></div><div class="s">2 emails<br>2 WhatsApps<br>1 push</div></div>
-    <div class="r hl"><div class="d">Sat 26 to Sun 27 Dec<span class="t">Flash sale 2 · Year-end</span></div><div>48 hours. The last sale of the year.</div><div><span class="q">"One last plot twist before 2027."</span></div><div class="s">2 emails<br>3 WhatsApps<br>2 pushes</div></div>
+    <div class="r hl"><div class="d">Sat 26 to Sun 27 Dec<span class="t">Flash sale 2 · Year-end</span></div><div>48 hours of spend and save, same as flash sale 1. The last sale of the year.</div><div><span class="q">"One last plot twist before 2027."</span></div><div class="s">2 emails<br>3 WhatsApps<br>2 pushes</div></div>
     <div class="r"><div class="d">Wed 30 Dec<span class="t">No offer</span></div><div>A thank-you and the year in Nisho: most-worn piece, most "comment for link" piece.</div><div><span class="q">"Your year in Nisho."</span></div><div class="s">1 email</div></div>
   </div>
 </div>
@@ -145,7 +157,7 @@ footer{padding:20px 0 36px;font-family:var(--mono);font-size:10px;letter-spacing
 <div class="ask" id="asks"><div class="wrap">
   <span class="label">What we need from you</span>
   <h2>Five answers and we can build</h2>
-  <div class="a"><div>01</div><div>The flash sale offer for each store.<span>Our suggestion: one flat sitewide offer, no spend tiers. India WhatsApp templates need Meta approval before Wed 9 Dec.</span></div><div>By Fri 4 Dec</div></div>
+  <div class="a"><div>01</div><div>Approve or change the proposed offers.<span>India WhatsApp templates need Meta approval before Wed 9 Dec.</span></div><div>By Fri 4 Dec</div></div>
   <div class="a"><div>02</div><div>Global: the last day to order for Christmas delivery.<span>We have assumed Thu 10 Dec, from 6 to 10 business days.</span></div><div>By Fri 4 Dec</div></div>
   <div class="a"><div>03</div><div>The launch date, and what is launching.</div><div>By Mon 14 Dec</div></div>
   <div class="a"><div>04</div><div>India: do orders placed on launch day arrive before New Year's Eve?<span>If yes, we say so in the launch messages.</span></div><div>By Mon 14 Dec</div></div>
